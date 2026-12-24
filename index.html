@@ -58,6 +58,21 @@ input,textarea{user-select:text;-webkit-user-select:text}
 body.ride #tRide{display:flex}
 body.ride #tLift{display:none}
 #quest,#visitBar{position:fixed;left:10px;top:148px;max-width:340px;display:flex;align-items:center;gap:8px;font:inherit;font-size:15px;font-weight:bold;text-align:left;padding:8px 12px;border-radius:12px;border:3px solid #fff;background:#5b3fa0;color:#fff;touch-action:none;box-shadow:0 3px 0 rgba(0,0,0,.4)}
+#chips{position:fixed;left:10px;top:148px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;pointer-events:none}#chips>*{pointer-events:auto}
+#chips #quest{position:static}
+#story,#morph{display:flex;align-items:center;gap:8px;max-width:340px;font:inherit;font-size:15px;font-weight:bold;text-align:left;padding:8px 12px;border-radius:12px;border:3px solid #fff;color:#fff;touch-action:none;box-shadow:0 3px 0 rgba(0,0,0,.4)}
+#story{background:#b0487c}#morph{background:#b8651b;font-size:18px;pointer-events:none!important}#story canvas{width:38px;height:38px;image-rendering:pixelated;flex:none}
+.scene{position:relative;width:min(560px,92vw);height:190px;border-radius:18px;overflow:hidden;background:linear-gradient(#8fd0f5 0 68%,#5c9e36 68%);display:flex;align-items:flex-end;justify-content:space-evenly;padding-bottom:16px;box-sizing:border-box;letter-spacing:0;line-height:1}
+.scene canvas{width:auto!important;height:140px!important;image-rendering:pixelated}.scene span{font-size:58px;padding-bottom:8px}
+.scene.happy::after{content:'💛 ⭐ 💛';position:absolute;top:10px;left:0;right:0;text-align:center;font-size:34px}
+@media (prefers-reduced-motion:no-preference){.scene.happy canvas{animation:hopp .45s 3}}
+@keyframes hopp{50%{transform:translateY(-22px)}}
+#quiz.soc #qprompt{font-size:25px;line-height:1.3}#quiz.soc #qpic{margin:12px 0 18px}#quiz.soc #qmsg{height:auto;min-height:40px;font-size:22px}
+.qc.act{width:216px;height:auto;min-height:136px;padding:10px;font-size:52px;line-height:1.1}.qc.act small{font-size:18px;line-height:1.25}
+.qc.act canvas{width:auto;height:88px}
+.qc.graph{width:auto;min-width:150px;height:auto;min-height:136px;padding:12px 16px}
+.qc.tile{height:96px;min-width:96px}.qc.tile.used{opacity:.15;pointer-events:none}
+#qslots{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;letter-spacing:0;font-size:44px;min-height:66px;flex-basis:100%}#qslots b{min-width:52px;border-bottom:5px solid #ffe08a;padding:0 4px;min-height:58px}#qslots.gap{gap:22px}#qslots:not(.gap){gap:14px}
 #quest canvas{width:38px;height:38px;image-rendering:pixelated;flex:none}
 #visitBar{background:#1b5e9a}
 #report table{font-size:13px;margin:6px auto 14px}#report h3{margin:14px 0 2px}
@@ -202,7 +217,7 @@ body.two #tJump,body.two #tLift,body.two #tDown{bottom:382px}
 <div id="info"></div>
 <button id="saveBtn" type="button">💾 Save</button>
 <button id="starBtn" type="button">⭐ 0   🛒 Store</button>
-<button id="quest" type="button" class="off"></button>
+<div id="chips"><button id="quest" type="button" class="off"></button><button id="story" type="button" class="off"></button><div id="morph" class="off"></div></div>
 <div id="visitBar" class="off"><span id="visitTxt"></span><button class="mid" id="homeBtn" type="button">🏠 Go home</button></div>
 <div id="bar"></div>
 <div id="touch">
@@ -293,7 +308,7 @@ body.two #tJump,body.two #tLift,body.two #tDown{bottom:382px}
     <tr><td>Things that work</td><td>tap a door, lamp or TV to switch it. Tap a car, boat or rocket to get in. Ladders climb, trampolines bounce, a bed skips the night, a piano plays</td></tr>
     <tr><td>Day and night</td><td>the sun sets every few minutes, and it rains or snows now and then. Lamps, torches and fires light up what is around them at night</td></tr>
     <tr><td>Friends ask</td><td>a friend asks for something and gives you the piece. Put it down to earn 4 stars</td></tr>
-    <tr><td>📐 Plans</td><td>shows an outline of a house, tower, castle gate or pyramid. Hold Build to fill it in and earn 6 stars</td></tr>
+    <tr><td>📐 Plans</td><td>shows an outline of a house, cottage, barn, tree house, tower and more. Hold Build to fill it in and earn 6 to 12 stars</td></tr>
     <tr class="tc"><td>👫 / 🎓</td><td>add friends who roam nearby / answer a question to win blocks</td></tr>
     <tr class="tc"><td>🏗️ Build up</td><td>hold it to stack blocks straight up from where the cross is: walls and towers</td></tr>
     <tr class="tc"><td>🛗 Lift me</td><td>puts a block under his feet and raises him one level. Hold it to ride up</td></tr>
@@ -302,7 +317,9 @@ body.two #tJump,body.two #tLift,body.two #tDown{bottom:382px}
     <tr><td>Decorations</td><td>🎒 also holds doors, beds, tables, a TV, pictures, castle and garden pieces and more. They face you when you put them down</td></tr>
     <tr><td>⭐ Store</td><td>every right answer earns 3 stars. Spend them on a dragon, a T-Rex and other special friends, or on more decorations and blocks</td></tr>
     <tr><td>Blocks</td><td>digging a block puts it in your bag. Building uses it up</td></tr>
-    <tr><td>Quiz</td><td>play time runs out after 5 minutes. A right answer gives 5 more and a prize of blocks. Every question comes from the school's Quarter 2 list or from the Word Catch words, and gets harder or easier to fit each player</td></tr>
+    <tr><td>Quiz</td><td>play time runs out after 5 minutes. Two short questions give 5 more and a prize of blocks: one from the school's Quarter 2 list, then a Word Catch word or a social story, turn about. Everything on a list comes up once, in random order, before it repeats, and gets harder or easier to fit each player</td></tr>
+    <tr><td>💬 Friends need help</td><td>every few minutes a friend has a problem. Tap the friend or the pink button to help. The stories cover the school's six Character Counts traits</td></tr>
+    <tr><td>🐾 Animals</td><td>after every 3 right answers he can turn into a duck, dog, fox or bunny for 5 minutes of play</td></tr>
     <tr><td>Quarter 2 test</td><td>one question for every item on the list, with no second tries. Results are saved in the grown-ups' report</td></tr>
   </table>
   </details>
@@ -373,7 +390,7 @@ for(const d of SHAPEDEF){let bx=d[1];for(let r=0;r<4;r++){SHB.push(bx);bx=bx.map
 // Decorations: box models in flat colours. The base model has its back at +z; it is turned so the back is away from the player.
 const PAL=[[150,105,60],[95,65,38],[240,240,240],[30,30,34],[200,50,45],[55,90,200],[60,160,70],[240,205,60],[140,142,150],[200,202,208],[240,140,185],[235,135,40],
   [110,200,235],[140,75,190],[235,190,50],[235,220,180],[70,72,80],[150,70,55],[50,125,45],[60,110,170],[255,160,30],[220,180,130],[40,160,160],[150,220,60]];
-const DCAT=['Home','Kitchen and bath','Castle','Outside','Fun'];
+const DCAT=['Home','Kitchen and bath','Castle','Outside','Fun','House parts'];
 const DECORDEF=[
  ['Door',0,1,[[.05,0,.42,.95,1.95,.58,0],[.2,1.2,.4,.8,1.75,.6,12],[.74,.9,.36,.84,1,.64,14]]],
  ['Bed',0,0,[[0,0,-.9,1,.3,1,0],[.05,.3,-.85,.95,.45,.95,2],[.05,.45,-.85,.95,.5,.35,4],[.2,.45,.5,.8,.58,.88,2],[0,0,.9,1,.95,1,1]]],
@@ -436,11 +453,50 @@ PAL.push([255,236,150],[120,225,255]);
 DECORDEF.push(['Door open',-1,1,[[.05,0,.05,.21,1.95,.95,0],[.03,1.2,.2,.23,1.75,.8,12]]],
  ['TV on',-1,0,[[.1,0,.35,.9,.4,.85,1],[0,.45,.52,1,1.15,.64,3],[.06,.51,.5,.94,1.09,.52,25],[.15,.6,.49,.5,.85,.5,7],[.55,.7,.49,.85,1,.5,4]]],
  ['Lamp on',-1,0,[[.35,0,.35,.65,.06,.65,16],[.46,.06,.46,.54,1.1,.54,16],[.25,1.1,.25,.75,1.5,.75,24]]]);
+// More furniture and house pieces. Saved worlds store a piece by its place in this list, so new ones only ever go at the end.
+DECORDEF.push(
+ ['Bunk bed',0,0,[[0,0,-.9,.08,1.7,-.82,1],[.92,0,-.9,1,1.7,-.82,1],[0,0,.92,.08,1.7,1,1],[.92,0,.92,1,1.7,1,1],[.02,.2,-.88,.98,.32,.98,0],[.06,.32,-.84,.94,.46,.94,5],[.2,.46,.55,.8,.56,.9,2],[.02,1.05,-.88,.98,1.17,.98,0],[.06,1.17,-.84,.94,1.31,.94,4],[.2,1.31,.55,.8,1.41,.9,2]]],
+ ['Big bed',0,0,[[-.4,0,-.9,1.4,.3,1,1],[-.35,.3,-.85,1.35,.48,.95,2],[-.35,.48,-.85,1.35,.54,.35,13],[-.2,.48,.5,.4,.62,.88,2],[.6,.48,.5,1.2,.62,.88,2],[-.4,0,.9,1.4,1.1,1,1]]],
+ ['Crib',0,0,[[0,.25,.15,1,.35,.85,2],[.05,.35,.2,.95,.42,.8,12],[0,0,.12,.08,.85,.2,0],[.92,0,.12,1,.85,.2,0],[0,0,.8,.08,.85,.88,0],[.92,0,.8,1,.85,.88,0],[0,.78,.12,1,.85,.18,0],[0,.78,.82,1,.85,.88,0],[.28,.35,.13,.33,.78,.17,0],[.48,.35,.13,.53,.78,.17,0],[.68,.35,.13,.73,.78,.17,0]]],
+ ['Armchair',0,0,[[.05,.1,.12,.95,.45,.95,22],[.05,.45,.74,.95,1.05,.95,22],[.05,.45,.12,.22,.7,.74,22],[.78,.45,.12,.95,.7,.74,22],[.24,.45,.15,.76,.53,.74,15]]],
+ ['Bean bag',0,0,[[.1,0,.1,.9,.3,.9,11],[.18,.3,.3,.82,.55,.88,11],[.28,.55,.55,.72,.72,.85,11]]],
+ ['Rocking chair',0,0,[[.14,0,0,.22,.08,1,1],[.78,0,0,.86,.08,1,1],[.15,.08,.2,.22,.45,.28,0],[.78,.08,.2,.85,.45,.28,0],[.15,.08,.72,.22,.45,.8,0],[.78,.08,.72,.85,.45,.8,0],[.12,.42,.15,.88,.5,.85,0],[.12,.5,.76,.88,1.2,.85,0],[.2,.5,.2,.8,.56,.74,4]]],
+ ['Dresser',0,0,[[0,0,.35,1,1,1,21],[.06,.08,.32,.94,.34,.35,0],[.06,.38,.32,.94,.64,.35,0],[.06,.68,.32,.94,.94,.35,0],[.44,.19,.29,.56,.24,.32,14],[.44,.49,.29,.56,.54,.32,14],[.44,.79,.29,.56,.84,.32,14]]],
+ ['Wardrobe',0,0,[[0,0,.35,1,1.9,1,0],[.05,.1,.32,.48,1.8,.35,21],[.52,.1,.32,.95,1.8,.35,21],[.42,.9,.29,.46,1.05,.32,14],[.54,.9,.29,.58,1.05,.32,14]]],
+ ['Nightstand',0,0,[[.15,0,.3,.85,.6,.95,0],[.22,.3,.27,.78,.52,.3,21],[.45,.39,.24,.55,.44,.27,14],[.4,.6,.5,.6,.68,.7,8],[.33,.68,.43,.67,.95,.77,24]]],
+ ['Mirror',0,1,[[.2,.05,.93,.8,1.6,1,14],[.26,.11,.91,.74,1.54,.93,12],[.32,1.1,.9,.42,1.4,.91,2]]],
+ ['Coffee table',0,0,[[0,.35,.15,1,.43,.85,1],[.05,0,.2,.13,.35,.28,1],[.87,0,.2,.95,.35,.28,1],[.05,0,.72,.13,.35,.8,1],[.87,0,.72,.95,.35,.8,1],[.2,.43,.35,.5,.48,.6,5],[.65,.43,.45,.78,.56,.58,2]]],
+ ['Fireplace',0,0,[[0,0,.3,.2,1.1,1,17],[.8,0,.3,1,1.1,1,17],[.2,.75,.3,.8,1.1,1,17],[.2,0,.8,.8,.75,1,16],[-.05,1.1,.22,1.05,1.2,1,1],[.25,0,.42,.75,.12,.7,1],[.32,.12,.45,.68,.42,.68,20],[.43,.42,.5,.57,.6,.62,7]]],
+ ['Teddy bear',4,0,[[.3,0,.35,.7,.42,.7,0],[.36,.05,.33,.64,.34,.35,21],[.32,.42,.37,.68,.75,.67,0],[.28,.68,.45,.4,.82,.57,0],[.6,.68,.45,.72,.82,.57,0],[.42,.46,.33,.58,.56,.37,21],[.4,.6,.35,.44,.65,.37,3],[.56,.6,.35,.6,.65,.37,3],[.25,0,.2,.42,.14,.4,0],[.58,0,.2,.75,.14,.4,0]]],
+ ['Play tent',4,0,[[0,0,.1,1,.3,1,4],[.1,.3,.15,.9,.6,.95,2],[.2,.6,.2,.8,.9,.9,4],[.32,.9,.3,.68,1.15,.8,2],[.44,1.15,.45,.56,1.4,.6,7],[.32,0,.08,.68,.6,.16,3]]],
+ ['Easel',4,0,[[.12,0,.5,.2,1.4,.58,0],[.8,0,.5,.88,1.4,.58,0],[.05,.55,.44,.95,1.35,.5,2],[.15,.65,.42,.4,.95,.44,5],[.5,.85,.42,.85,1.2,.44,7],[.2,1.05,.42,.42,1.25,.44,4],[.05,.48,.36,.95,.55,.5,0]]],
+ ['Block tower',4,0,[[.1,0,.3,.45,.35,.65,4],[.5,0,.3,.85,.35,.65,5],[.3,.35,.3,.65,.7,.65,7],[.32,.7,.32,.63,1,.63,6]]],
+ ['Globe',4,0,[[.35,0,.35,.65,.06,.65,1],[.47,.06,.47,.53,.2,.53,14],[.27,.2,.27,.73,.66,.73,5],[.25,.36,.3,.5,.56,.55,6],[.48,.28,.25,.68,.46,.5,6]]],
+ ['Dining table',1,0,[[-.4,.7,0,1.4,.8,1,1],[-.35,0,.05,-.23,.7,.17,1],[1.23,0,.05,1.35,.7,.17,1],[-.35,0,.83,-.23,.7,.95,1],[1.23,0,.83,1.35,.7,.95,1],[-.15,.8,.3,.25,.83,.7,2],[.75,.8,.3,1.15,.83,.7,2],[.4,.8,.4,.6,1,.6,4]]],
+ ['Stool',1,0,[[.2,.52,.2,.8,.6,.8,4],[.24,0,.24,.32,.52,.32,8],[.68,0,.24,.76,.52,.32,8],[.24,0,.68,.32,.52,.76,8],[.68,0,.68,.76,.52,.76,8]]],
+ ['High chair',1,0,[[.2,0,.25,.28,.7,.33,2],[.72,0,.25,.8,.7,.33,2],[.2,0,.77,.28,.7,.85,2],[.72,0,.77,.8,.7,.85,2],[.18,.65,.25,.82,.75,.85,12],[.18,.75,.77,.82,1.25,.85,12],[.12,.95,.1,.88,1,.42,2]]],
+ ['Microwave',1,0,[[.05,0,.35,.95,.55,.95,9],[.1,.08,.32,.68,.47,.35,3],[.74,.34,.32,.9,.45,.35,6],[.76,.1,.32,.88,.28,.35,16]]],
+ ['Washer',1,0,[[.03,0,.2,.97,1,1,2],[.2,.15,.17,.8,.7,.2,8],[.28,.22,.15,.72,.63,.17,12],[.1,.8,.17,.35,.92,.2,16],[.7,.82,.16,.8,.92,.2,4]]],
+ ['Kitchen shelf',1,1,[[0,.35,.6,1,.42,1,0],[0,.8,.6,1,.87,1,0],[.1,.42,.7,.3,.62,.9,2],[.4,.42,.7,.55,.68,.85,4],[.68,.42,.7,.88,.58,.9,5],[.15,.87,.7,.38,1,.9,7],[.55,.87,.7,.8,1.02,.9,6]]],
+ ['Shower',1,1,[[0,0,0,1,.1,1,2],[0,.1,.95,1,2,1,12],[.46,1,.9,.54,1.85,.95,8],[.4,1.75,.6,.6,1.82,.92,8],[0,.1,0,.05,2,.95,12]]],
+ ['Fruit bowl',1,1,[[.2,0,.2,.8,.12,.8,0],[.12,.12,.12,.88,.2,.88,0],[.25,.2,.28,.45,.4,.48,4],[.5,.2,.25,.7,.38,.45,11],[.35,.2,.52,.55,.4,.72,6],[.58,.2,.5,.76,.42,.7,7]]],
+ ['Picnic table',3,0,[[-.2,.7,.2,1.2,.78,.8,0],[-.2,.38,-.25,1.2,.45,.02,0],[-.2,.38,.98,1.2,.45,1.25,0],[-.05,0,-.1,.05,.7,1.1,1],[.95,0,-.1,1.05,.7,1.1,1]]],
+ ['Grill',3,0,[[.15,0,.35,.22,.6,.42,16],[.78,0,.35,.85,.6,.42,16],[.15,0,.68,.22,.6,.75,16],[.78,0,.68,.85,.6,.75,16],[.1,.6,.28,.9,.85,.82,3],[.14,.85,.32,.86,.88,.78,20],[.25,.88,.4,.45,.93,.6,17],[.55,.88,.45,.75,.93,.65,17]]],
+ ['Bird bath',3,0,[[.3,0,.3,.7,.1,.7,9],[.42,.1,.42,.58,.7,.58,9],[.15,.7,.15,.85,.85,.85,9],[.22,.85,.22,.78,.87,.78,12],[.6,.87,.3,.72,1,.5,4]]],
+ ['Red door',5,1,[[.05,0,.42,.95,1.95,.58,4],[.15,1.15,.4,.45,1.75,.6,12],[.55,1.15,.4,.85,1.75,.6,12],[.15,.2,.4,.45,.95,.6,17],[.55,.2,.4,.85,.95,.6,17],[.8,1,.36,.88,1.1,.64,14]]],
+ ['Garage door',5,0,[[-1,0,.42,2,1.95,.58,2],[-1,.45,.4,2,.5,.42,8],[-1,.95,.4,2,1,.42,8],[-1,1.45,.4,2,1.5,.42,8],[-.8,1.55,.39,-.2,1.85,.42,12],[.2,1.55,.39,.8,1.85,.42,12],[1.2,1.55,.39,1.8,1.85,.42,12],[.4,.2,.38,.6,.26,.42,3]]],
+ ['Shutters',5,1,[[0,0,.9,.28,1,1,22],[.72,0,.9,1,1,1,22],[.28,.08,.95,.72,.92,.98,12],[.48,.08,.93,.52,.92,.95,2],[.28,.48,.93,.72,.52,.95,2]]],
+ ['Flower box',5,1,[[0,0,.65,1,.3,1,1],[.05,.3,.7,.95,.42,.95,18],[.1,.42,.75,.25,.58,.9,4],[.42,.42,.75,.57,.6,.9,7],[.74,.42,.75,.9,.58,.9,10]]],
+ ['Chimney',5,0,[[.2,0,.2,.8,1.3,.8,17],[.12,1.3,.12,.88,1.45,.88,16],[.4,1.5,.4,.65,1.7,.65,9],[.5,1.75,.45,.8,1.98,.7,2]]],
+ ['Porch light',5,1,[[.42,.4,.9,.58,.8,1,16],[.36,.35,.66,.64,.75,.9,24],[.32,.75,.62,.68,.83,.94,16]]],
+ ['Doormat',5,1,[[.05,0,.2,.95,.05,.8,21],[.15,.05,.3,.85,.06,.7,18]]],
+ ['Red door open',-1,1,[[.05,0,.05,.21,1.95,.95,4],[.03,1.15,.15,.23,1.75,.85,12]]],
+ ['Garage door open',-1,1,[[-1,1.75,.42,2,1.95,1.6,2],[-1,1.7,.42,2,1.75,.5,8]]]);
 const dIdx=n=>DECORDEF.findIndex(d=>d[0]===n);
 DECORDEF[dIdx('Street lamp')][3][1][6]=24;
 // things that switch when tapped, and tiles that glow in the dark
-const TOG={Door:'Door open','Door open':'Door',TV:'TV on','TV on':'TV',Lamp:'Lamp on','Lamp on':'Lamp'},DBASE={};
-for(const k of['Door','TV','Lamp'])DBASE[dIdx(TOG[k])]=dIdx(k);
+const TOG={Door:'Door open','Door open':'Door',TV:'TV on','TV on':'TV',Lamp:'Lamp on','Lamp on':'Lamp','Red door':'Red door open','Red door open':'Red door','Garage door':'Garage door open','Garage door open':'Garage door'},DBASE={};
+for(const k of['Door','TV','Lamp','Red door','Garage door'])DBASE[dIdx(TOG[k])]=dIdx(k);
 const EMIT={29:1,47:1,84:1,88:1,89:1};
 const DECOR=53,SHPASS=[];
 for(const d of DECORDEF){let bx=d[3].map(b=>[b[0],b[1],b[2],b[3],b[4],b[5],64+b[6]]);
@@ -758,6 +814,7 @@ function mine(dir){
     const ex=cx-d[0]*t,ey=cy-d[1]*t,ez=cz-d[2]*t,r=Math.max(.5,n.T.h*.6);
     if(ex*ex+ey*ey+ez*ez<r*r){pet=n;bt=t;}
   }
+  if(pet&&story&&pet===story.n){mineHeld=false;openStory();return;}
   if(pet){mineHeld=false;if(dir&&RIDEN[pet.type]&&!ride){mountNPC(pet);return;}pet.sit=null;pet.goal=null;pet.vy=5.5;pet.ground=false;snd(700,1250,'sine');return;}
   if(!h||h.id===BEDROCK)return;
   if(dir&&useAt(h))return;
@@ -778,7 +835,7 @@ function putAt(x,y,z,cube,inside){
   else
   if(curShape&&!cube){const fx=-Math.sin(P.yaw),fz=-Math.cos(P.yaw),rot=Math.abs(fz)>=Math.abs(fx)?(fz<0?2:0):(fx>0?3:1);code=(curShape-1)*4+rot+1;}
   setBlock(x,y,z,bid,code);placeFx(x,y,z,bid);if(limit){inv[id]--;updCounts();}
-  if(id===DI('Bed')){home=[x+.5,y+.01,z+.5];toast('🏠 This bed is home now');}
+  if(id>=100&&BEDS.includes(itemName(id))){home=[x+.5,y+.01,z+.5];toast('🏠 This bed is home now');}
   if(quest&&id===quest.item)questDone();
   return true;
 }
@@ -947,11 +1004,22 @@ function numChoices(ans,lo,hi){const s=new Set([ans]);while(s.size<3){const v=an
 const PICT=[0,2,3,9,10,12,15,16,17],COLORS=[['red',15],['blue',16],['yellow',17],['green',0],['white',13],['orange',18],['purple',20],['pink',21],['black',22]],LETTERS='ABDEFGHJLMNQRT',ABC='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 // Question types follow the school's Quarter 2 expectations. META: [subject, what the sheet calls it].
 const META={6:['Reading','Count words in a sentence'],7:['Reading','Identify uppercase letters'],8:['Reading','Identify lowercase letters'],4:['Reading','Match uppercase and lowercase letters'],
-  9:['Reading','Identify rhyming words'],17:['Reading','Word Catch words: hear it and find it'],18:['Reading','Word Catch words: fill the gap'],10:['Reading','Letter sounds: m, s, t, n, f, p, c, h, a, i, o'],11:['Reading','Decode CVC words'],12:['Reading','Sight words: a, I, like, the, am, we, see, go, she, can'],
-  13:['Writing','Complete sentence: capital letter, spaces, punctuation'],
-  14:['Math','Recognize numbers 0-10'],2:['Math','Compare numbers 0-10'],15:['Math','Represent and compare data'],1:['Math','Add numbers 0-10'],3:['Math','Count on, by 1s and 10s to 50'],16:['Math','Count backward within 20'],0:['Math','Count objects to 10']};
-const ORDER=[6,7,8,4,9,10,11,12,17,18,13,14,2,15,1,3,16,0],SKILLS=[];for(const k in META)SKILLS[k]=META[k][1];
-const KPOOL=[];for(const k of ORDER)for(let i=0;i<(k===17||k===18?2:1);i++)KPOOL.push(k);
+  9:['Reading','Identify rhyming words'],19:['Reading','Produce rhyming words'],17:['Reading','Word Catch words: hear it and find it'],18:['Reading','Word Catch words: fill the gap'],10:['Reading','Letter sounds: m, s, t, n, f, p, c, h, a, i, o'],11:['Reading','Decode CVC words'],12:['Reading','Sight words: a, I, like, the, am, we, see, go, she, can'],
+  13:['Writing','Spot a sentence written the right way'],20:['Writing','Build a sentence: capital letter, spaces, punctuation'],
+  14:['Math','Recognize numbers 0-10'],2:['Math','Compare numbers 0-10'],15:['Math','Read and compare data'],21:['Math','Collect and represent data'],1:['Math','Add numbers 0-10'],3:['Math','Count to 50 by 1s, count on from a given number'],22:['Math','Count by 10s to 50'],16:['Math','Count backward within 20'],0:['Math','Count objects to 10'],
+  30:['Social','Caring: kindness to self and others'],31:['Social','Fairness: playing by the rules, winning and losing with grace'],32:['Social','Respect: following directions, listening, not interrupting'],
+  33:['Social','Responsibility: belongings and self-help'],34:['Social','Trustworthiness: first-time listening, finishing tasks alone'],35:['Social','Citizenship: helping the class, following rules']};
+const ORDER=[6,7,8,4,9,19,10,11,12,17,18,13,20,14,2,15,21,1,3,22,16,0,30,31,32,33,34,35];
+// Three groups: the school's Quarter 2 list, the Word Catch words, and the social expectations. Each group is dealt like a shuffled
+// deck, remembered per player, so everything in it comes up once, in random order, before anything comes up again.
+const GROUPS={q:ORDER.filter(k=>k<30&&k!==17&&k!==18),w:[17,18],s:ORDER.filter(k=>k>=30)};
+const groupOf=k=>k>=30?'s':k===17||k===18?'w':'q';
+function cleanBags(v){const o={};for(const g in GROUPS)o[g]=v&&Array.isArray(v[g])?[...new Set(v[g])].filter(k=>GROUPS[g].includes(k)):[];return o;}
+function drawKind(g){
+  const m=prof.bags||(prof.bags=cleanBags());let b=m[g];
+  if(!b.length){b=m[g]=shuffle(GROUPS[g].slice());if(b.length>1&&b[b.length-1]===lastKind)b.reverse();}
+  return b.pop();
+}
 const SIGHT=['a','I','like','the','am','we','see','go','she','can'];
 const CVC=[['cat','🐱'],['dog','🐶'],['pig','🐷'],['sun','☀️'],['hat','🎩'],['bat','🦇'],['bus','🚌'],['bed','🛏️'],['hen','🐔'],['fox','🦊'],['box','📦'],['bug','🐛'],['pen','🖊️'],['van','🚐'],['can','🥫'],['map','🗺️'],['leg','🦵'],['nut','🥜'],['web','🕸️'],['cab','🚕'],['ram','🐏'],['rat','🐀'],['gem','💎'],['six','6️⃣'],['ten','🔟']];
 const RHYME=[[['cat','🐱'],['hat','🎩'],['bat','🦇']],[['dog','🐶'],['frog','🐸']],[['bee','🐝'],['tree','🌳'],['key','🔑']],[['star','⭐'],['car','🚗']],[['moon','🌙'],['spoon','🥄']],[['fish','🐟'],['dish','🍽️']],
@@ -960,6 +1028,10 @@ const RHYME=[[['cat','🐱'],['hat','🎩'],['bat','🦇']],[['dog','🐶'],['fr
 const SOUND={m:[['moon','🌙'],['mouse','🐭'],['milk','🥛'],['monkey','🐵']],s:[['sun','☀️'],['sock','🧦'],['six','6️⃣'],['soap','🧼']],t:[['tiger','🐯'],['turtle','🐢'],['ten','🔟'],['tent','⛺']],
   n:[['nose','👃'],['nut','🥜'],['nine','9️⃣']],f:[['fish','🐟'],['fox','🦊'],['fire','🔥'],['foot','🦶']],p:[['pig','🐷'],['pizza','🍕'],['panda','🐼'],['pen','🖊️']],
   c:[['cat','🐱'],['car','🚗'],['cake','🎂'],['cow','🐮']],h:[['hat','🎩'],['house','🏠'],['horse','🐴'],['hen','🐔']],a:[['apple','🍎'],['ant','🐜'],['alligator','🐊']],i:[['iguana','🦎'],['insect','🐞']],o:[['octopus','🐙'],['ox','🐂'],['otter','🦦']]};
+// Making rhymes: word, picture, ending, first letters that make a real word (with a hint picture), letters that do not
+const RMAKE=[['cat','🐱','at',[['h','🎩'],['b','🦇'],['r','🐀']],'jwz'],['dog','🐶','og',[['l','🪵'],['f','🌫️'],['j','🏃']],'mskv'],['pig','🐷','ig',[['d','⛏️'],['b','🐘'],['w','👱']],'hsvk'],
+  ['sun','☀️','un',[['r','🏃'],['f','🎉'],['b','🍔']],'mljk'],['hen','🐔','en',[['p','🖊️'],['t','🔟']],'slcr'],['fox','🦊','ox',[['b','📦']],'mthk'],['bug','🐛','ug',[['h','🤗'],['m','☕'],['r','🟥']],'scnv'],
+  ['van','🚐','an',[['c','🥫'],['p','🍳'],['m','👨']],'hslk'],['jet','✈️','et',[['n','🥅'],['w','💧'],['p','🐶']],'cdhz'],['mop','🧹','op',[['h','🐰'],['t','🔝'],['p','🎈']],'ngvk']];
 // The 200 words and their sentences from Word Catch: sets 1-10 are the school sheet, sets 11-20 are the extra words.
 const WSETS=[
   ["a","am","and","are","at","can","can't","day","did","he"],["I","is","isn't","me","more","on","see","she","the","them"],["up","we","went","will","you","all","as","by","down","first"],
@@ -991,7 +1063,8 @@ function node(tag,text,css){const e=document.createElement(tag);if(text)e.textCo
 const PICCSS='font-size:44px;letter-spacing:1px;font-weight:bold;line-height:1.35';
 let lastKind=-1;
 function makeQuestion(kind,L){
-  if(kind===undefined){do{kind=KPOOL[ri(0,KPOOL.length-1)];}while(kind===lastKind);L=skOf(kind).l;}
+  if(L===undefined)L=skOf(kind).l;
+  if(kind>=30)return makeSocial(kind,L);
   lastKind=kind;
   const blocks=n=>{const t=PICT[ri(0,PICT.length-1)];return Array.from({length:n},()=>icon(t));};
   if(kind===0){const n=ri(1,[5,10,10,20][L]);return{kind,prompt:'How many blocks?',pic:blocks(n),choices:numChoices(n,1,[6,12,12,22][L])};}
@@ -1001,11 +1074,14 @@ function makeQuestion(kind,L){
     a=ri(0,top);b=ri(0,top-a);return{kind,prompt:'What is '+a+' plus '+b+'?',pic:[a+' + '+b],choices:numChoices(a+b,0,top+2)};}
   if(kind===2){const hi=[5,10,20,50][L],set=new Set();while(set.size<3)set.add(ri(0,hi));const v=[...set],small=L>0&&Math.random()<.5,m=small?Math.min(...v):Math.max(...v);
     return{kind,prompt:'Which number is the '+(small?'smallest':'biggest')+'?',pic:[],choices:v.map(x=>({text:String(x),ok:x===m}))};}
-  if(kind===3){   // count on: by ones to 10, by ones to 50, by tens to 50, then by 2s and 5s
-    if(L===2){const k=10*ri(1,2),ans=k+20;return{kind,prompt:'Count by tens. What comes next?',pic:[k+' '+(k+10)+' ?'],choices:shuffle([ans,ans+10,ans-9].map(v=>({text:String(v),ok:v===ans})))};}
+  if(kind===3){   // count on: by ones to 10, by ones to 50, on from a number, then by 2s and 5s
+    if(L===2){const k=ri(5,44),n=ri(2,4);return{kind,prompt:'Start at '+k+'. Count on '+n+' more. Where do you stop?',pic:[k+' '+'_ '.repeat(n-1)+'?'],choices:numChoices(k+n,1,60)};}
     const st=L<3?1:[2,5][ri(0,1)],k=L<3?ri(1,[7,47][L]):st*ri(1,6);
     return{kind,prompt:'What number comes next?',pic:[k+' '+(k+st)+' '+(k+2*st)+' ?'],choices:numChoices(k+3*st,1,60)};}
-  if(kind===16){const k=ri(3,[5,10,20,20][L]);return{kind,prompt:'Count backward. What comes next?',pic:[k+' '+(k-1)+' '+(k-2)+' ?'],choices:numChoices(k-3,0,20)};}
+  if(kind===22){const k=10*ri(1,[1,3,8,8][L]),ans=k+20,gap=L===3;   // by tens: to 30, to 50 as the sheet asks, to 100, then with the middle one missing
+    return gap?{kind,prompt:'Count by tens. Which number is missing?',pic:[k+' ? '+ans],choices:shuffle([k+10,k+1,k+30].map(v=>({text:String(v),ok:v===k+10})))}
+      :{kind,prompt:'Count by tens. What comes next?',pic:[k+' '+(k+10)+' ?'],choices:shuffle([ans,ans+10,ans-9].map(v=>({text:String(v),ok:v===ans})))};}
+  if(kind===16){const k=ri(3,[10,20,20,20][L]);return{kind,prompt:'Count backward. What comes next?',pic:[k+' '+(k-1)+' '+(k-2)+' ?'],choices:numChoices(k-3,0,20)};}
   if(kind===14){const hi=[5,10,20,20][L],n=ri(0,hi);
     if(!canSpeak)return{kind,prompt:'Which number shows how many?',pic:blocks(Math.max(1,n)),choices:numChoices(Math.max(1,n),0,hi)};
     return{kind,prompt:'Tap the number you hear',speak:'Tap the number '+n,pic:['🔊'],choices:numChoices(n,0,hi)};}
@@ -1033,6 +1109,22 @@ function makeQuestion(kind,L){
     return{kind,prompt:'Find the little letter '+A[0],pic:[A[0]],choices:shuffle(A.map((c,i)=>({text:c.toLowerCase(),ok:i===0})))};}
   if(kind===9){const fam=pickN(RHYME,3),pair=pickN(fam[0],2),ch=shuffle([{w:pair[1],ok:true},{w:fam[1][ri(0,fam[1].length-1)],ok:false},{w:fam[2][ri(0,fam[2].length-1)],ok:false}]);
     return{kind,prompt:'Which one rhymes with '+pair[0][0]+'?',speak:'Which one rhymes with '+pair[0][0]+'? '+ch.map(c=>c.w[0]).join(', '),pic:[pair[0][1]+' '+pair[0][0]],choices:ch.map(c=>({em:c.w[1],sub:c.w[0],ok:c.ok}))};}
+  if(kind===19){   // make a rhyme: put a new first letter on the ending
+    const f=RMAKE[ri(0,RMAKE.length-1)],g=f[3][ri(0,f[3].length-1)],w=g[0]+f[2];
+    return{kind,prompt:'Make a word that rhymes with '+f[0],speak:'Make a word that rhymes with '+f[0]+'. Pick the first letter.',yes:f[0][0].toUpperCase()+f[0].slice(1)+' and '+w+' rhyme!',
+      pic:[f[1]+' '+f[0],node('div',(L===0?g[1]+' ':'')+'_'+f[2],'flex-basis:100%')],choices:shuffle([{text:g[0],ok:true},...pickN(f[4].split(''),2).map(c=>({text:c,ok:false}))])};}
+  if(kind===20){   // build a sentence from word tiles. From level 1 a small-letter copy of the first word is there to catch
+    const len=[[3,3],[3,4],[4,5],[5,8]][L],pool=PLAIN.filter(x=>{const n=x.split(' ').length;return n>=len[0]&&n<=len[1]&&!/^I /.test(x);}),sn=pool[ri(0,pool.length-1)],
+      ws=sn.slice(0,-1).split(' '),low=ws[0].toLowerCase();
+    return{kind,prompt:canSpeak||clips['s'+WSENT.indexOf(sn)]?'Build the sentence. Tap the words in order.':'Build: '+low+' '+ws.slice(1).join(' '),speak:'Build this sentence: '+sn+' Start with a capital letter and end with a period.',pre:'Build this sentence. Start with a capital letter and end with a period.',clip:'s'+WSENT.indexOf(sn),
+      pic:[],order:[...ws,'.'],extra:L>0&&!ws.includes(low)?[low]:[],cls:'word',gap:1,yes:'You wrote a sentence!'};}
+  if(kind===21){   // sort a jumble, then find the graph that shows it
+    const m=L===0?2:3,top=[3,4,5,6][L],fr=pickN(FRUIT,m),set=new Set();while(set.size<m)set.add(ri(1,top));const n=[...set];
+    const sw=n.slice();[sw[0],sw[1]]=[sw[1],sw[0]];const off=n.slice(),i=ri(0,m-1);off[i]+=off[i]>1&&Math.random()<.5?-1:1;
+    const graph=c=>{const g=node('div','','font-size:'+(L>1?22:26)+'px;line-height:1.35;text-align:left;letter-spacing:0;white-space:nowrap');fr.forEach((f,j)=>g.append(node('div',f[1].repeat(c[j]))));return g;};
+    return{kind,prompt:'Sort and count. Which graph matches?',speak:'Sort and count the fruit. Which graph shows how many of each?',
+      pic:[node('div',shuffle(fr.flatMap((f,j)=>Array(n[j]).fill(f[1]))).join(' '),'font-size:50px;letter-spacing:4px;line-height:1.3;max-width:460px')],
+      choices:shuffle([{node:graph(n),ok:true,cls:'graph'},{node:graph(sw),ok:false,cls:'graph'},{node:graph(off),ok:false,cls:'graph'}])};}
   if(kind===10){const ks=pickN(Object.keys(SOUND),3),w=SOUND[ks[0]][ri(0,SOUND[ks[0]].length-1)];
     return{kind,prompt:'What letter does '+w[0]+' start with?',pic:[w[1]],choices:shuffle(ks.map((c,i)=>({text:c,ok:i===0})))};}
   if(kind===11){const W=pickN(CVC,3);
@@ -1054,35 +1146,188 @@ function makeQuestion(kind,L){
   if(!canSpeak&&!clips[ck])return{kind:17,prompt:'Find the same word',pic:[w],choices:ch};
   return{kind:17,prompt:'Tap the word you hear',speak:'Find the word: '+w,pre:'Find the word',clip:ck,pic:['🔊'],choices:ch};
 }
+/* ---------- social stories: the six Character Counts traits, acted out by the player and one of his friends ---------- */
+// [props, what happens, right choice, two other choices, what happens then, what happens after a wrong choice]. F is the friend's name.
+const STORY={
+ 30:[
+  ['🩹','F fell down and is crying.',['🤗','Ask "Are you okay?" and help'],['😆','Laugh'],['🏃','Run away'],'You helped, and F feels better. That is caring!','F still feels sad. What would a kind friend do?'],
+  ['🪑','F is sitting all alone at playtime.',['👋','Say "Come play with me!"'],['🙈','Pretend not to see'],['🗣️','Say "Go away"'],'Now F has a friend to play with. That is caring!','F is still lonely. What could you say?'],
+  ['🎨','You made a mistake on your picture. You feel mad.',['💛','Tell myself "I can try again"'],['🗯️','Say "I am bad at this"'],['🗑️','Rip it up'],'You were kind to yourself. That is caring too!','That does not feel good. Be as kind to yourself as you are to a friend.'],
+  ['🍪','F forgot a snack and is hungry.',['🤝','Ask a grown-up to help F'],['😋','Say "Ha ha, I have one"'],['🙄','Do nothing'],'F gets a snack, thanks to you. That is caring!','F is still hungry. Who could help?'],
+  ['🖼️','F shows you a new drawing.',['😊','Say "I like your colors!"'],['👎','Say "That is ugly"'],['🚶','Walk away'],'Your kind words made F smile. That is caring!','That hurt. What kind words could you say?'],
+  ['😮‍💨','You feel tired and grumpy.',['🧘','Take a deep breath and rest'],['🦶','Kick the blocks'],['😡','Yell at F'],'You took care of yourself. That is caring!','Now everyone feels worse. What could help your body calm down?']],
+ 31:[
+  ['🎲','F wins the game. You lose.',['🤝','Say "Good game!"'],['😭','Yell and throw the game'],['🚫','Say "You cheated!"'],'You lost with a smile. That is fair play!','F feels bad about winning. What does a good sport say?'],
+  ['🏆','You win the race! F comes last.',['👏','Say "You ran fast! Good race"'],['😜','Say "Ha ha, you lost"'],['💪','Say "I always win"'],'You won with kindness. That is fair play!','F does not want to race now. How can you win nicely?'],
+  ['🛝','It is F\'s turn on the slide. You want to go too.',['⏳','Wait for my turn'],['🏃','Push to the front'],['😠','Shout "Me first!"'],'Everyone gets a turn. That is fair!','That is not fair to F. Whose turn is it?'],
+  ['🍎🍎','There are 2 apples, for you and F.',['🍎','One for me, one for F'],['😋','Take both'],['🤫','Hide one'],'You each have one. That is fair!','Now F has none. How can you both have some?'],
+  ['🙈','You play hide and seek. You must close your eyes and count.',['🔢','Close my eyes and count'],['👀','Peek'],['⏩','Skip the counting'],'You played by the rules, so it was fun for everyone!','F says "No fair!" What is the rule?'],
+  ['🃏','You are losing the card game.',['🙂','Keep playing by the rules'],['🚪','Quit and stomp off'],['🤏','Take an extra card'],'You kept playing fairly. That takes a big heart!','The game is spoiled now. What does a fair player do?']],
+ 32:[
+  ['💬','F is talking. You have something to say.',['🤐','Wait until F is done'],['📢','Talk louder'],['✋','Say "Stop talking!"'],'F got to finish. Then it was your turn. That is respect!','F could not finish. When is it your turn to talk?'],
+  ['👩‍🏫','The teacher is reading a story. How do you listen with your whole body?',['👀','Eyes looking, body calm, mouth quiet'],['🤸','Roll on the floor'],['🗣️','Talk to F'],'You heard the whole story. That is respect!','You missed part of the story. What do your eyes and body do?'],
+  ['🧹','The teacher says "Line up, please."',['🚶','Line up right away'],['🧱','Keep playing'],['🙉','Cover my ears'],'You followed directions. That is respect!','Everyone is waiting for you. What did the teacher ask?'],
+  ['🧸','F is playing with a toy you want.',['🙏','Ask "May I play next?"'],['✊','Grab it'],['😫','Scream'],'You asked nicely, the way you like to be asked. That is the Golden Rule!','You would not like that either. How do you want others to ask you?'],
+  ['📱','Mom is on the phone. You want to show her your tower.',['⏳','Wait, then say "Excuse me"'],['📣','Yell "Mom! Mom!"'],['🫳','Pull her arm'],'Mom finished, then she loved your tower. That is respect!','Mom cannot hear her call. What could you do first?']],
+ 33:[
+  ['🧥','It is cold and time to go out.',['💪','Put on my own jacket'],['🛋️','Wait for someone to do it'],['🥶','Go out with no jacket'],'You did it all by yourself. That is responsible!','Brr! What can you do for yourself?'],
+  ['🧱🧸🧱','You are done playing. Toys are on the floor.',['🧺','Put them where they belong'],['🚶','Leave them there'],['👉','Say "F did it"'],'Everything is in its place. That is responsible!','Ouch! F stepped on a block. Where do the toys belong?'],
+  ['🎒','You get home from school with your backpack.',['🪝','Hang it on its hook'],['🫳','Drop it by the door'],['🙈','Lose it somewhere'],'You will find it tomorrow. That is responsible!','Now nobody can find it. Where does it go?'],
+  ['🥨','Your snack bag is hard to open.',['💪','Try by myself first'],['😭','Cry'],['🗑️','Throw it away'],'You kept trying and it opened. That is responsible!','Still hungry! What could you try first?'],
+  ['🥛','You spilled some milk.',['🧽','Get a towel and wipe it up'],['🏃','Run away'],['🤫','Tell nobody'],'All clean! That is responsible!','F slipped on the milk! How can you fix it?']],
+ 34:[
+  ['🛏️','Dad says "Please put on your pajamas."',['👕','Do it the first time'],['🙉','Pretend I did not hear'],['🕹️','Say "Later!" and play'],'Dad only had to ask once. He can count on you!','Dad had to ask again. When is the best time to do it?'],
+  ['✏️','The teacher gives you a page to do on your own. She is helping F.',['📝','Do my best by myself'],['🙃','Stop and play'],['👀','Copy F\'s page'],'You finished on your own. The teacher can trust you!','The page is not done. What can you do all by yourself?'],
+  ['🐟','Your job is to feed the fish. Nobody is watching.',['🐠','Feed the fish anyway'],['📺','Watch TV instead'],['🤷','Say I did it, but not do it'],'The fish is happy. People can trust you!','The fish is hungry. Whose job is it?'],
+  ['🧩','You are cleaning up. You are only half done.',['✅','Finish the job'],['🚶','Stop now'],['🙋','Ask F to do the rest'],'You finished what you started. People can trust you!','The mess is still there. What is left to do?'],
+  ['🚿','Mom says "Wash your hands, then come eat."',['🧼','Wash, then come'],['🍽️','Go eat with dirty hands'],['🧸','Go play first'],'You did both things the first time. Mom can trust you!','Oops! What did Mom ask you to do first?']],
+ 35:[
+  ['🍂','There is trash on the playground.',['🚮','Put it in the trash can'],['🙄','Step over it'],['🦶','Kick it'],'The playground looks great for everyone. That is a good citizen!','The playground is still messy. How can you help your school?'],
+  ['🏫','The class rule is "Walk in the hall."',['🚶','Walk, even when I am excited'],['🏃','Run fast'],['⛷️','Slide on my socks'],'Everyone is safe. That is a good citizen!','Bump! F got knocked over. What is the rule?'],
+  ['📚','The class is cleaning up the books.',['🙌','Help put books away'],['😴','Lie down'],['📖','Pull out more books'],'You helped your class. That is a good citizen!','There are so many books left. How can you help?'],
+  ['🆕','F is new at school and does not know where to go.',['🗺️','Show F the way'],['🤷','Say "Not my problem"'],['😆','Point the wrong way'],'Now F feels at home in our school. That is a good citizen!','F is lost! How can you help?'],
+  ['🍽️','Dinner is over. The table is full of plates.',['🍴','Carry my plate to the sink'],['🏃','Run off to play'],['🥄','Bang my spoon'],'You helped your family. That is a good citizen!','That is a lot for one person to clean. What is one thing you can do?']]};
+// things to do rather than pick: follow a direction in order, put self-help steps in order, wait for a turn
+const DIRS=['⭐','🍎','🐟','🌙','🚗','🌸','🎈'],EMN={'⭐':'star','🍎':'apple','🐟':'fish','🌙':'moon','🚗':'car','🌸':'flower','🎈':'balloon'};
+const STEPS=[['Wash your hands. Tap the steps in order.','First water, then soap, then rinse, then dry.',['💧','🧼','🚿','🧻']],['Get ready to go out in the rain. Tap the steps in order.','First socks, then boots, then coat, then umbrella.',['🧦','🥾','🧥','☂️']],
+  ['Have a snack. Tap the steps in order.','First wash your hands, then eat, then throw the trash away.',['🧼','🍌','🗑️']],['Get ready for bed. Tap the steps in order.','First a bath, then brush your teeth, then a story, then sleep.',['🛁','🪥','📖','😴']]];
+const HOMEP={30:'Encourage kindness always. Praise kind words and actions!',31:'Play games as a family. Allow your child to lose. Praise good sportsmanship!',
+  32:'Role play conversations. Make corrections when your child interrupts. Model listening with a calm body and eye contact. Praise The Golden Rule (treating others the way you want to be treated)!',
+  33:'Independently put on clothing and jackets, open snacks, wash hands, clean up. Put things where they belong. Wait patiently and quietly. Praise completed tasks!',
+  34:'Give tasks and check that they are completed after only one reminder. Wait patiently and quietly. Praise independence!',35:'Hold your child accountable. Follow through on consequences given. Praise when your child contributes to the household community!'};
+// a character seen from the front, cropped to fit
+function portrait(T,h){
+  const c=document.createElement('canvas'),g=c.getContext('2d');let x0=9,x1=-9,y1=0;for(const q of T.parts){x0=Math.min(x0,q.o[0]-q.s[0]/2);x1=Math.max(x1,q.o[0]+q.s[0]/2);y1=Math.max(y1,q.o[1]+q.s[1]);}
+  const S=h/y1;c.height=h;c.width=Math.ceil((x1-x0)*S)+2;
+  for(const q of T.parts.slice().sort((a,b)=>(b.o[2]-b.s[2]/2)-(a.o[2]-a.s[2]/2))){g.fillStyle='rgb('+(q.shirt?shirt:q.c).map(v=>Math.round(v*255)).join(',')+')';
+    g.fillRect(Math.round((q.o[0]-q.s[0]/2-x0)*S),Math.round(h-(q.o[1]+q.s[1])*S),Math.max(1,Math.round(q.s[0]*S)),Math.max(1,Math.round(q.s[1]*S)));}
+  return c;
+}
+const storyBag={};
+function makeSocial(kind,L,st){
+  const pals=[...friends,buddy].filter(k=>hasNPC(k)&&k!=='custom'&&k!==pchar),pool=pals.length?pals:NPCK,who=st?st.who:pool[ri(0,pool.length-1)],F=NPCT[who].name;
+  const scene=p=>{const d=node('div');d.className='scene';d.append(portrait(myLook(),140));if(p)d.append(node('span',p));d.append(portrait(NPCT[who],140));return d;};
+  const doing=st?1:Math.random();
+  if(doing<.3){
+    if(kind===32||kind===34){const n=L<2?2:3,o=pickN(DIRS,n),x=pickN(DIRS.filter(d=>!o.includes(d)),2),t='Tap the '+o.map(e=>EMN[e]).join(', then the ')+'.';
+      return{kind,prompt:canSpeak?F+' says: Listen first, then do it.':F+' says: '+t,speak:'Listen to '+F+'. '+t,pic:[scene('👂')],order:o,extra:x,yes:'You listened and followed the direction the first time!'};}
+    if(kind===33&&Math.random()<.6){const s=STEPS[ri(0,STEPS.length-1)];return{kind,prompt:canSpeak?s[0]:s[1],speak:s[0]+' '+s[1],pic:[scene('')],order:s[2],yes:'You did every step by yourself. That is responsible!'};}
+    if(kind===33||kind===31)return{kind,prompt:F+' is on the swing. Wait for the green light, then take your turn.',pic:[scene('')],wait:'🙋',yes:'You waited patiently for your turn!'};
+  }
+  let b=storyBag[kind];if(!b||!b.length)b=storyBag[kind]=shuffle(STORY[kind].map((_,i)=>i));
+  const s=STORY[kind][b.pop()],fill=t=>t.replace(/\bF\b/g,F);
+  const ch=shuffle([[s[2],true],...pickN([s[3],s[4]],L===0?1:2).map(c=>[c,false])]).map(([c,ok])=>({em:c[0],sub:fill(c[1]),ok,cls:'act'}));
+  return{kind,stay:1,prompt:fill(s[1])+' What should you do?',speak:fill(s[1])+' What should you do? '+ch.map(c=>c.sub).join('. Or, ')+'.',pic:[scene(s[0])],choices:ch,yes:fill(s[5]),no:fill(s[6])};
+}
+/* now and then a friend in the world has one of these stories: tap the friend or the pink button */
+let story=null,storyT=70;
+function showStory(){const e=$('story');if(!story||visiting){e.classList.add('off');return;}
+  e.replaceChildren(entIcon(story.who),Object.assign(document.createElement('span'),{textContent:'💬 '+NPCT[story.who].name+' needs your help'}));e.classList.remove('off');}
+function tickStory(dt){
+  if(visiting)return;
+  if(story){story.hop-=dt;if(story.hop<=0){story.hop=3;if(npcs.includes(story.n)&&story.n.ground){story.n.sit=null;story.n.vy=5;}}return;}
+  storyT-=dt;if(storyT>0||playT>QUIZ_EVERY-40)return;
+  const near=npcs.filter(n=>Math.hypot(n.x-P.x,n.z-P.z)<24),own=near.filter(n=>n.buddy||n.fid>=0),pool=own.length?own:near,n=pool[ri(0,pool.length-1)];
+  if(!n){storyT=10;return;}
+  story={who:n.type,n,kind:drawKind('s'),hop:0};showStory();snd(880,660,'sine');say(NPCT[n.type].name+' needs your help!');
+}
+function openStory(){if(story&&!quizOpen)openQuiz(false,story);}
+function storyDone(){story=null;qStory=null;storyT=150+Math.random()*60;showStory();}
+$('story').addEventListener('pointerdown',e=>{e.preventDefault();if(playing)openStory();});
+
 // The Quarter 2 test: one question for each expectation at the level the sheet asks for, no second tries.
-const TESTLIST=[[6,1],[7,1],[8,1],[4,1],[9,1],[10,1],[11,1],[12,1],[17,1],[18,1],[13,1],[14,1],[2,1],[15,1],[1,1],[1,2],[3,1],[3,2],[16,2],[0,1]];
+const TESTLIST=[[6,1],[7,1],[8,1],[4,1],[9,1],[19,1],[10,1],[11,1],[12,1],[17,1],[18,1],[13,1],[20,1],[14,1],[2,1],[15,1],[21,1],[1,1],[1,2],[3,1],[3,2],[22,1],[16,1],[0,1]];
 let test=null;
-function showQuestion(){
-  const qn=test?makeQuestion(test.list[test.i][0],test.list[test.i][1]):makeQuestion();qCur=qn;qText=qn.speak||qn.prompt;qBusy=false;
+let qPlan=[],qStory=null,qTries=0,qTok=0;
+const paws=()=>'🐾'.repeat(mc)+'⚪'.repeat(3-mc);
+// clean: right without a wrong try first. A story or tile question finished after a wrong try still earns a star, but is scored as a miss.
+function missed(qn){if(quizResume&&!test){prof.asked=(prof.asked|0)+1;grade(qn.kind,false);}}
+function solved(qn,clean){
+  const tok=qTok;qBusy=true;snd(520,1040,'triangle');
+  if(test){
+    grade(qn.kind,clean,true);test.res.push([qn.kind,clean]);
+    setTimeout(()=>{if(tok===qTok)testNext();},900);return;
+  }
+  if(quizResume){
+    if(clean){prof.asked=(prof.asked|0)+1;prof.right=(prof.right|0)+1;grade(qn.kind,true);stars+=3;mc=validMc(mc+1);}else stars+=1;
+    updStars();
+  }
+  $('qmsg').textContent=(qn.yes||'Great job!')+(quizResume?'  '+paws():'');
+  if(qn.yes)say(qn.yes);else praise(qn.kind);
+  const sc=$('qpic').querySelector('.scene');if(sc)sc.classList.add('happy');
+  setTimeout(()=>{if(tok!==qTok||!quizOpen)return;
+    if(qStory&&quizResume)storyDone();
+    qPlan.shift();qTries=0;
+    if(qPlan.length){showQuestion();askAloud();}
+    else if(quizResume&&limit)showPrizes();else finishQuiz();
+  },qn.yes?1300+qn.yes.length*65:1100);
+}
+function testNext(){if(!test)return;test.i++;if(test.i<test.list.length){showQuestion();askAloud();}else endTest();}
+// again: after a miss, another question of the same kind, so what he found hard is what he practises
+function showQuestion(again){
+  const qn=test?makeQuestion(test.list[test.i][0],test.list[test.i][1]):again!==undefined?makeQuestion(again):qStory?makeSocial(qStory.kind,skOf(qStory.kind).l,qStory):makeQuestion(drawKind(qPlan[0]||'q'));
+  qCur=qn;qText=qn.speak||qn.prompt;qBusy=false;const tok=++qTok;let miss=0;
+  quizEl.classList.toggle('soc',qn.kind>=30);
   $('qprompt').textContent=qn.prompt;$('qmsg').textContent=test?'Question '+(test.i+1)+' of '+test.list.length:'';
   $('qpic').replaceChildren(...qn.pic.map(p=>typeof p==='string'?Object.assign(document.createElement('span'),{textContent:p}):p));
+  const mkBtn=(ch,cls)=>{const b=document.createElement('button');b.className='qc'+(cls?' '+cls:'');b.type='button';
+    if(ch.node)b.append(ch.node);else b.textContent=ch.em||ch.text;
+    if(ch.sub)b.append(node('small',ch.sub));return b;};
+  const slip=(b,msg)=>{   // a wrong try that stays on the same question
+    snd(160,90,'sawtooth');if(!miss++)missed(qn);b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad');
+    if(msg&&!test){$('qmsg').textContent=msg;say(msg);}};
+  if(qn.order){   // tap the tiles in order
+    const slots=node('div');slots.id='qslots';if(qn.gap)slots.className='gap';const sl=qn.order.map(()=>node('b'));slots.append(...sl);$('qpic').append(slots);
+    let at=0;
+    $('qch').replaceChildren(...shuffle([...qn.order,...(qn.extra||[])]).map(t=>{
+      const b=mkBtn({text:t},'tile '+(qn.cls||''));
+      b.addEventListener('click',()=>{
+        if(qBusy||b.classList.contains('used'))return;
+        if(t!==qn.order[at]){slip(b,qn.kind===20?(at===0?'Start with the capital letter.':t==='.'?'The period goes at the very end.':'Listen again. Which word comes next?'):'Not that one yet. Listen again.');
+          setTimeout(()=>{if(tok===qTok)b.classList.remove('bad');},700);if(!test)setTimeout(()=>{if(tok===qTok&&!qBusy&&at<qn.order.length)askAloud();},2600);return;}
+        b.classList.remove('bad');b.classList.add('used');sl[at++].textContent=t;snd(500+at*60,640+at*60,'sine');
+        if(at===qn.order.length)solved(qn,!miss);
+      });return b;}));
+    return;
+  }
+  if(qn.wait){   // wait for the green light
+    let green=false;const lamp=node('span','🔴'),b=mkBtn({em:qn.wait,sub:'My turn!'},'act');$('qpic').firstChild.append(lamp);
+    b.addEventListener('click',()=>{if(qBusy)return;if(green){b.classList.add('good');solved(qn,!miss);}
+      else{slip(b,'Not yet. Waiting is hard, but you can do it!');setTimeout(()=>{if(tok===qTok)b.classList.remove('bad');},700);}});
+    setTimeout(()=>{if(tok!==qTok)return;green=true;lamp.textContent='🟢';b.classList.remove('bad');$('qmsg').textContent='Green! Now it is your turn.';say('Green! Now it is your turn.');},9000+ri(0,3000));
+    $('qch').replaceChildren(b);return;
+  }
   const btns=qn.choices.map(ch=>{
-    const b=document.createElement('button');b.className='qc'+(ch.cls?' '+ch.cls:'');b.type='button';
-    if(ch.tile!==undefined)b.append(icon(ch.tile));else b.textContent=ch.em||ch.text;
-    if(ch.sub)b.append(node('small',ch.sub));
+    const b=mkBtn(ch,ch.cls);
     b.addEventListener('click',()=>{
-      if(qBusy)return;qBusy=true;
+      if(qBusy||b.disabled)return;
       const right=btns[qn.choices.findIndex(c=>c.ok)];
-      if(test){
-        grade(qn.kind,ch.ok,true);test.res.push([qn.kind,ch.ok]);b.classList.add(ch.ok?'good':'bad');right.classList.add('good');
-        if(ch.ok)snd(520,1040,'triangle');else snd(160,90,'sawtooth');
-        setTimeout(()=>{if(!test)return;test.i++;if(test.i<test.list.length){showQuestion();askAloud();}else endTest();},ch.ok?800:1800);return;
-      }
-      if(quizResume){prof.asked=(prof.asked|0)+1;grade(qn.kind,ch.ok);if(ch.ok){prof.right=(prof.right|0)+1;stars+=3;updStars();}}
-      if(ch.ok){b.classList.add('good');snd(520,1040,'triangle');$('qmsg').textContent='Great job!';praise(qn.kind);
-        setTimeout(()=>{if(!quizOpen)return;if(quizResume&&limit)showPrizes();else if(quizResume&&!isTouch)$('qgo').style.display='block';else closeQuiz();},1100);}
-      else{b.classList.add('bad');right.classList.add('good');snd(160,90,'sawtooth');
-        $('qmsg').textContent='Not quite. Try this one!';say('Not quite. Try this one!');
-        setTimeout(()=>{if(quizOpen){showQuestion();askAloud();}},2200);}
+      if(ch.ok){b.classList.add('good');solved(qn,!miss);return;}
+      if(qn.stay){slip(b,qn.no);b.disabled=true;return;}   // a story: hear what happened, then think again
+      qBusy=true;b.classList.add('bad');right.classList.add('good');snd(160,90,'sawtooth');
+      if(test){grade(qn.kind,false,true);test.res.push([qn.kind,false]);setTimeout(()=>{if(tok===qTok)testNext();},1800);return;}
+      missed(qn);qTries++;
+      $('qmsg').textContent='Not quite. Try this one!';say('Not quite. Try this one!');
+      // twice on the same thing, then something else from the same list
+      setTimeout(()=>{if(tok===qTok&&quizOpen){if(qTries<3)showQuestion(qn.kind);else{qTries=0;showQuestion(drawKind(groupOf(qn.kind)));}askAloud();}},2200);
     });
     return b;});
   $('qch').replaceChildren(...btns);
 }
+/* three right answers: turn into an animal */
+function finishQuiz(){if(quizResume&&mc>=3)showAnimals();else closeQuiz();}
+function showAnimals(){
+  qCur=null;qTok++;qBusy=false;qText='You got 3 right! Which animal do you want to be?';$('qprompt').textContent=qText;$('qmsg').textContent='You can be an animal for 5 minutes';$('qpic').replaceChildren(node('span','🐾🐾🐾'));$('qback').style.display='none';
+  quizEl.classList.remove('soc');askAloud();
+  const pick=(el,name,k)=>{const b=document.createElement('button');b.className='qc act';b.type='button';b.append(el,node('small',name));
+    b.addEventListener('click',()=>{mc=0;closeQuiz();if(k)setMorph(k);});return b;};
+  $('qch').replaceChildren(...MORPHK.map(k=>pick(portrait(MORPHT[k],120),NPCT[k].name,k)),pick(portrait(NPCT[pchar],120),'Stay me',null));
+}
+const MORPHE={duck:'🦆',dog:'🐶',fox:'🦊',bunny:'🐰'};
+function showMorph(){const e=$('morph');e.classList.toggle('off',!morph);if(morph){const t=Math.max(0,Math.ceil(morph.t));e.textContent=MORPHE[morph.k]+' '+Math.floor(t/60)+':'+String(t%60).padStart(2,'0');}}
+function poof(){burst(P.x,P.y+.8,P.z,[1,.95,.7],26,2.5,.16);snd(400,1300,'sine');PL.T=myLook();showMorph();dirtySave=true;}
+function setMorph(k){morph={k,t:MORPH_T};setView(1);poof();toast('Poof! You are a '+NPCT[k].name.toLowerCase()+' '+MORPHE[k]);save();}
+function tickMorph(dt){if(!morph)return;morph.t-=dt;if(morph.t<=0){morph=null;poof();toast('Poof! You are you again');}}
 function openTest(){
   if(quizOpen)return;
   try{if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(A)ac=new A();}}catch(e){}
@@ -1100,22 +1345,27 @@ function endTest(){
   const done=document.createElement('button');done.className='big';done.type='button';done.textContent='Done';done.addEventListener('click',()=>closeQuiz(true));$('qch').replaceChildren(done);
 }
 function showPrizes(){
-  qCur=null;qText='Pick a prize!';$('qprompt').textContent=qText;$('qmsg').textContent='You also got 3 ⭐ for the store';$('qpic').replaceChildren();$('qback').style.display='none';askAloud();
+  qCur=null;qText='Pick a prize!';$('qprompt').textContent=qText;$('qmsg').textContent='You earned ⭐ for the store too';$('qpic').replaceChildren();$('qback').style.display='none';askAloud();
   $('qch').replaceChildren(...shuffle(FANCY.slice()).slice(0,3).map(id=>{
     const b=document.createElement('button');b.className='qc';b.type='button';b.setAttribute('aria-label',PRIZE+' '+B[id].n+' blocks');
     const n=document.createElement('small');n.textContent='×'+PRIZE;b.append(icon(B[id].t[2]),n);
-    b.addEventListener('click',()=>{inv[id]=(inv[id]|0)+PRIZE;if(!HOT.includes(id)){const e=HOT.findIndex(h=>!(inv[h]>0));HOT[e>=0?e:sel]=id;}renderBar();setSel(sel);snd(660,1320,'triangle');closeQuiz();});
+    b.addEventListener('click',()=>{inv[id]=(inv[id]|0)+PRIZE;if(!HOT.includes(id)){const e=HOT.findIndex(h=>!(inv[h]>0));HOT[e>=0?e:sel]=id;}renderBar();setSel(sel);snd(660,1320,'triangle');finishQuiz();});
     return b;}));
 }
-function openQuiz(forced){
+// The 5-minute break asks two short questions: one from the Quarter 2 list, then a Word Catch word or a social story, turn about.
+// The 🎓 button asks one question of any kind. A friend's 💬 asks that friend's story.
+function openQuiz(forced,st){
   if(quizOpen)return;$('qback').textContent='Back to the game';qForced=!!forced;$('qback').style.display=qForced?'none':'';
+  qStory=st||null;qTries=0;
+  if(qForced){prof.brk=(prof.brk|0)+1;qPlan=['q',prof.brk%2?'w':'s'];}else qPlan=[st?'s':['q','q','w','s'][ri(0,3)]];
   quizOpen=true;quizResume=playing;playing=false;mineHeld=placeHeld=false;drag=null;lookT=null;lx=ly=0;resetStick();
   for(const k in keys)keys[k]=false;
   if(document.pointerLockElement)document.exitPointerLock();
   $('qgo').style.display='none';quizEl.classList.remove('off');showQuestion();askAloud();
 }
 function closeQuiz(keep){
-  test=null;hush();
+  if(keep&&!test&&!qStory&&qCur&&!qBusy&&prof.bags)prof.bags[groupOf(qCur.kind)].push(qCur.kind);   // not answered: it comes back next time
+  test=null;qTok++;qStory=null;qCur=null;hush();
   quizEl.classList.add('off');quizOpen=false;if(!keep&&quizResume)playT=0;save();renderProfiles();
   if(quizResume)startGame();
 }
@@ -1220,7 +1470,7 @@ renderBar();setSel(sel);
 function persist(){try{localStorage.setItem(KEY2,JSON.stringify(store));return localStorage.getItem(KEY2)!==null;}catch(e){return false;}}
 function save(){
   if(visiting)return saveOK;   // someone else's world: nothing of it is written
-  prof.data={seed,edits,sel,fly,easy,view,hot:HOT,buddy,inv,limit,friends,char:pchar,cust,spd,home,stars,owned,kit2:1,dt:Math.round(dayT),quest,bp:bp?{k:bp.k,x:bp.x,y:bp.y,z:bp.z,fx:bp.fx,fz:bp.fz}:null,qt:Math.round(playT),p:[P.x,P.y,P.z,P.yaw,P.pitch].map(v=>Math.round(v*100)/100)};
+  prof.data={seed,edits,sel,fly,easy,view,hot:HOT,buddy,inv,limit,friends,char:pchar,cust,spd,home,stars,owned,kit2:1,morph:morph?{k:morph.k,t:Math.round(morph.t)}:null,mc,dt:Math.round(dayT),quest,bp:bp?{k:bp.k,x:bp.x,y:bp.y,z:bp.z,fx:bp.fx,fz:bp.fz}:null,qt:Math.round(playT),p:[P.x,P.y,P.z,P.yaw,P.pitch].map(v=>Math.round(v*100)/100)};
   if(played){prof.t=Date.now();played=false;}
   saveOK=persist();dirtySave=false;saveInfo();cloudTick();return saveOK;
 }
@@ -1400,7 +1650,14 @@ function drawFront(cv2,parts){
 const validChar=k=>PCHARS.includes(k)?k:'explorer';
 let friends=validFriends(saved&&saved.friends),pchar=validChar(saved&&saved.char),spd=[0,1,2].includes(saved&&saved.spd)?saved.spd:1;
 const AVRGB={15:[196,52,46],16:[52,84,196],17:[232,196,52],19:[60,170,70],18:[232,130,40],20:[140,70,190],21:[240,130,180],23:[240,200,60],24:[80,215,228],0:[92,158,54],12:[152,72,56],9:[166,134,80],13:[226,232,240],3:[126,126,128]};
-let shirt=[.2,.33,.77];const PL={T:NPCT[pchar],x:0,y:0,z:0,yaw:0,t:0,amp:0};
+// Three right answers let him turn into an animal for five minutes of play. The models are the game's own animals, drawn bigger.
+const MORPHK=['duck','dog','fox','bunny'],MORPH_T=300,MORPHT={};
+for(const k of MORPHK){const z=k==='dog'||k==='fox'?1.5:1.7,T=NPCT[k];MORPHT[k]={name:T.name,hw:T.hw*z,h:T.h*z,parts:T.parts.map(q=>Object.assign({},q,{o:q.o.map(v=>v*z),s:q.s.map(v=>v*z)}))};}
+function validMorph(m){return m&&MORPHK.includes(m.k)&&m.t>0?{k:m.k,t:Math.min(MORPH_T,+m.t)}:null;}
+const validMc=n=>Math.max(0,Math.min(3,n|0));
+let morph=validMorph(saved&&saved.morph),mc=validMc(saved&&saved.mc);
+const myLook=()=>morph?MORPHT[morph.k]:NPCT[pchar];
+let shirt=[.2,.33,.77];const PL={T:myLook(),x:0,y:0,z:0,yaw:0,t:0,amp:0};
 const validBuddy=b=>(b==='none'||hasNPC(b))?b:'dog';
 const npcs=[];let buddy=validBuddy(saved&&saved.buddy),spawnT=0;
 function hitsBox(x,y,z,hw,h){
@@ -1520,7 +1777,7 @@ function charIcon(k){
 }
 const entIcon=k=>NPCT[k].look?charIcon(k):npcIcon(k);
 function icb(k,on){const b=document.createElement('button');b.type='button';b.className='icb'+(on?' on':'');b.title=NPCT[k].name;b.setAttribute('aria-label',NPCT[k].name);b.append(entIcon(k));return b;}
-function setChar(k){pchar=validChar(k);PL.T=NPCT[pchar];renderChars();}
+function setChar(k){pchar=validChar(k);PL.T=myLook();renderChars();}
 /* make-your-own character: the picker */
 function renderCust(){
   drawFront($('custPrev'),NPCT.custom.parts);
@@ -1606,6 +1863,7 @@ function renderBuddies(){
 /* ---------- things that work: doors, lamps, TVs, ladders, trampolines, rides ---------- */
 function decorAt(x,y,z){const b=getBlock(x,y,z);if(!(b&128)||(b&127)!==DECOR)return -1;const cd=shCode(x,y,z);return cd>=NSH*4?(cd-NSH*4)>>2:-1;}
 const D_LADDER=dIdx('Ladder'),D_TRAMP=dIdx('Trampoline'),D_BED=dIdx('Bed'),D_PETBED=dIdx('Pet bed');
+const BEDS=['Bed','Bunk bed','Big bed'];
 const RIDEN={dragon:{sp:11,fly:1,seat:.95},unicorn:{sp:9,seat:.75},trex:{sp:8,seat:1.55},lion:{sp:9,seat:.55}};
 const VEH={Car:{sp:10,seat:.3,k:1.3},Boat:{sp:3,wsp:9,seat:.15,k:1.2},Rocket:{sp:15,fly:1,seat:.4,k:1.3}};
 function decorModel(name,k){return{name,parts:DECORDEF[dIdx(name)][3].map(q=>({o:[((q[0]+q[3])/2-.5)*k,q[1]*k,((q[2]+q[5])/2-.5)*k],s:[(q[3]-q[0])*k,(q[4]-q[1])*k,(q[5]-q[2])*k],c:PAL[q[6]].map(v=>v/255)}))};}
@@ -1645,9 +1903,9 @@ function dismount(){
 function useAt(h){
   const di=decorAt(h.x,h.y,h.z);if(di<0)return false;
   const name=DECORDEF[di][0],rot=(shCode(h.x,h.y,h.z)-NSH*4)&3;
-  if(TOG[name]){setBlock(h.x,h.y,h.z,DECOR,NSH*4+dIdx(TOG[name])*4+rot+1);snd(name.includes('Door')?240:880,name.includes('Door')?180:1100,'triangle');return true;}
+  if(TOG[name]){setBlock(h.x,h.y,h.z,DECOR,NSH*4+dIdx(TOG[name])*4+rot+1);snd(/door/i.test(name)?240:880,/door/i.test(name)?180:1100,'triangle');return true;}
   if(VEH[name]){if(visiting){visitNope();return true;}if(ride)dismount();mountVeh(name,h);return true;}
-  if(name==='Bed'){if(isNight()){dayT=DAYLEN*.82;toast('Good morning! ☀️');snd(520,1040,'sine');}else toast('You can sleep here when it is night 🌙');return true;}
+  if(BEDS.includes(name)){if(isNight()){dayT=DAYLEN*.82;toast('Good morning! ☀️');snd(520,1040,'sine');}else toast('You can sleep here when it is night 🌙');return true;}
   if(name==='Piano'){[0,2,4,5].forEach((i,k)=>setTimeout(()=>tone(SCALE[i],.5,.09,'triangle'),k*170));return true;}
   return false;
 }
@@ -1696,12 +1954,12 @@ function tickWorld(dt){
   dayT=(dayT+dt)%DAYLEN;wxT-=dt;
   if(wxT<=0){wx=wx?0:(Math.random()<.5?1:0);wxT=wx?45+Math.random()*60:80+Math.random()*120;}
   wxI+=((wx?1:0)-wxI)*Math.min(1,dt*.4);
-  tickMusic(dt);tickQuest(dt);
+  tickMusic(dt);tickQuest(dt);tickStory(dt);
 }
 $('music').checked=musicOn;$('music').addEventListener('change',e=>{musicOn=e.target.checked;store.music=musicOn;persist();});
 
 /* ---------- friends use the furniture ---------- */
-const SEATS={[dIdx('Chair')]:.5,[dIdx('Sofa')]:.42,[dIdx('Bench')]:.48,[dIdx('Throne')]:.56,[D_BED]:.5,[D_PETBED]:.26};
+const SEATS={[dIdx('Chair')]:.5,[dIdx('Sofa')]:.42,[dIdx('Bench')]:.48,[dIdx('Throne')]:.56,[dIdx('Armchair')]:.53,[dIdx('Bean bag')]:.4,[dIdx('Rocking chair')]:.56,[dIdx('Stool')]:.6,[D_BED]:.5,[D_PETBED]:.26};
 function findSeat(n){
   const bx=Math.floor(n.x),by=Math.floor(n.y),bz=Math.floor(n.z);let best=null,bd=1e9;
   for(let dy=-2;dy<=2;dy++)for(let dz=-5;dz<=5;dz++)for(let dx=-5;dx<=5;dx++){
@@ -1717,7 +1975,7 @@ function findSeat(n){
 const QWANT={dog:['Dog house','Pet bed'],cat:['Pet bed','Fish tank','Sofa'],bunny:['Flower','Fence'],fox:['Campfire','Bench'],duck:['Fountain','Boat','Bathtub'],robot:['TV','Desk','Rocket'],
   knight:['Throne','Flag','Armor','Cannon'],wizard:['Bookshelf','Treasure','Torch'],astronaut:['Rocket','Bed'],farmer:['Scarecrow','Fence','Barrel'],explorer:['Sign','Campfire','Boat'],ninja:['Ladder','Banner'],hero:['Trampoline','Car'],
   dino:['Plant','Slide'],dragon:['Treasure','Campfire'],trex:['Slide','Trampoline'],unicorn:['Flower','Balloon'],lion:['Rug','Throne'],panda:['Plant','Bench'],penguin:['Snowman','Fridge']};
-const QANY=['Table','Chair','Lamp','Picture','Cake','Present','Swing','Mailbox','Clock','Piano','Street lamp'];
+const QANY=['Armchair','Bean bag','Teddy bear','Fruit bowl','Easel','Fireplace','Table','Chair','Lamp','Picture','Cake','Present','Swing','Mailbox','Clock','Piano','Street lamp'];
 function validQuest(q){return q&&hasNPC(q.who)&&q.item>=100&&ITEMS.includes(q.item)?{who:q.who,item:q.item}:null;}
 const questText=()=>{const nm=itemName(quest.item).toLowerCase();return NPCT[quest.who].name+' wants '+(/^[aeiou]/.test(nm)?'an ':'a ')+nm;};
 function showQuest(){
@@ -1737,7 +1995,7 @@ function tickQuest(dt){
   quest={who:n.type,item:DI(list[ri(0,list.length-1)])};offerItem(quest.item);
   showQuest();say(questText());snd(660,880,'sine');toast('🎁 '+questText()+'. It is in your block bar!');n.sit=null;n.vy=5;
 }
-function questDone(){stars+=4;updStars();toast('Thank you! You earned 4 ⭐');say('Thank you!');snd(660,1320,'triangle');quest=null;questT=70+Math.random()*50;showQuest();}
+function questDone(){stars+=4;updStars();toast('Thank you! You earned 4 ⭐');say('Thank you! That was caring.');snd(660,1320,'triangle');quest=null;questT=70+Math.random()*50;showQuest();}
 $('quest').addEventListener('pointerdown',e=>{e.preventDefault();if(quest)say(questText());});
 
 /* ---------- building plans: an outline to fill in ---------- */
@@ -1754,6 +2012,31 @@ const BPDEF={
   gate:{name:'Castle gate',em:'🏰',cells:()=>{const c=[];
     for(let y=0;y<4;y++)for(let x=-1;x<6;x++){if(y<3&&x>=1&&x<=3)continue;c.push([x,y,0]);}
     for(let x=-1;x<6;x+=2)c.push([x,4,0]);return c;}},
+  cottage:{name:'Cottage',em:'🏡',pay:8,cells:()=>{const c=[];   // pointed roof
+    for(let y=0;y<3;y++)for(let x=-1;x<6;x++)for(let z=0;z<6;z++){
+      if(x>-1&&x<5&&z>0&&z<5)continue;if(x===2&&z===0&&y<2)continue;
+      if(y===1&&(((z===0||z===5)&&(x===0||x===4))||((x===-1||x===5)&&(z===2||z===3))))continue;c.push([x,y,z]);}
+    for(let k=0;k<4;k++)for(let x=-1+k;x<6-k;x++)for(let z=0;z<6;z++)if(x===-1+k||x===5-k||z===0||z===5)c.push([x,3+k,z]);return c;}},
+  big:{name:'Big house',em:'🏘️',pay:12,cells:()=>{const c=[];   // two floors; the gap in the upstairs floor is for a ladder
+    for(let y=0;y<8;y++)for(let x=-1;x<6;x++)for(let z=0;z<7;z++){
+      const wall=x===-1||x===5||z===0||z===6;
+      if(y===3||y===7){if(y===3&&x===4&&z===5)continue;c.push([x,y,z]);continue;}
+      if(!wall||(x===2&&z===0&&y<2))continue;
+      if((y===1||y===5)&&(((x===0||x===4)&&(z===0||z===6))||((x===-1||x===5)&&(z===2||z===4))||(y===5&&x===2&&z===0)))continue;c.push([x,y,z]);}
+    return c;}},
+  barn:{name:'Barn',em:'🐄',pay:10,cells:()=>{const c=[];
+    for(let y=0;y<4;y++)for(let x=-1;x<6;x++)for(let z=0;z<7;z++){
+      if(x>-1&&x<5&&z>0&&z<6)continue;if(x>0&&x<4&&z===0&&y<3)continue;if(y===2&&(x===-1||x===5)&&(z===2||z===4))continue;c.push([x,y,z]);}
+    for(const[y,a]of[[4,0],[5,0],[6,1]])for(let x=-1+a;x<6-a;x++)for(let z=0;z<7;z++)if(x===-1+a||x===5-a||y===6||z===0||z===6)c.push([x,y,z]);return c;}},
+  tree:{name:'Tree house',em:'🌳',pay:8,cells:()=>{const c=[];   // up on legs; the gap in the floor is for a ladder
+    for(let y=0;y<3;y++)for(const x of[0,4])for(const z of[0,4])c.push([x,y,z]);
+    for(let x=0;x<5;x++)for(let z=0;z<5;z++){if(!(x===2&&z===3))c.push([x,3,z]);c.push([x,7,z]);}
+    for(let y=4;y<7;y++)for(let x=0;x<5;x++)for(let z=0;z<5;z++){if(x>0&&x<4&&z>0&&z<4)continue;if(y===5&&(x===2||z===2))continue;if(x===2&&z===0)continue;c.push([x,y,z]);}
+    return c;}},
+  garage:{name:'Garage',em:'🚗',cells:()=>{const c=[];
+    for(let y=0;y<3;y++)for(let x=0;x<5;x++)for(let z=0;z<5;z++){if(x>0&&x<4&&z>0&&z<4)continue;if(z===0&&x>0&&x<4&&y<2)continue;c.push([x,y,z]);}
+    for(let x=0;x<5;x++)for(let z=0;z<5;z++)c.push([x,3,z]);return c;}},
+  pool:{name:'Garden pool',em:'🏊',cells:()=>{const c=[];for(let x=-1;x<6;x++)for(let z=0;z<6;z++)if(x===-1||x===5||z===0||z===5)c.push([x,0,z]);return c;}},
   pyramid:{name:'Pyramid',em:'🔺',cells:()=>{const c=[];for(let y=0;y<3;y++)for(let x=y;x<5-y;x++)for(let z=y;z<5-y;z++)c.push([x,y,z]);return c;}}};
 let bpLeft=null,bpLeftT=0;
 function validBP(b){
@@ -1774,7 +2057,7 @@ function bpNext(){
   if(!best)return me?'me':null;
   return bd<=9?best:'far';
 }
-function bpDone(){const nm=BPDEF[bp.k].name.toLowerCase();bp=null;bpLeft=null;stars+=6;updStars();toast('You built the '+nm+'! You earned 6 ⭐');say('You built the '+nm+'!');snd(520,1560,'triangle');placeHeld=false;}
+function bpDone(){const nm=BPDEF[bp.k].name.toLowerCase(),pay=BPDEF[bp.k].pay||6;bp=null;bpLeft=null;stars+=pay;updStars();toast('You built the '+nm+'! You earned '+pay+' ⭐');say('You built the '+nm+'! You finished what you started. That is being responsible!');snd(520,1560,'triangle');placeHeld=false;}
 function startBP(k){
   const fx=-Math.sin(P.face),fz=-Math.cos(P.face),f=Math.abs(fx)>Math.abs(fz)?[Math.sign(fx),0]:[0,Math.sign(fz)||-1];
   bp={k,x:Math.floor(P.x)+f[0]*2,y:Math.floor(P.y+.2),z:Math.floor(P.z)+f[1]*2,fx:f[0],fz:f[1]};bpCells();
@@ -1796,7 +2079,7 @@ function openPlans(){
   if(visiting){visitNope();return;}
   const g=$('plans');g.replaceChildren();
   for(const k in BPDEF){const d=BPDEF[k],ic=document.createElement('div');ic.textContent=d.em;ic.style.fontSize='40px';
-    const b=shopBtn(ic,d.name,d.cells().length+' blocks');b.addEventListener('click',()=>startBP(k));g.append(b);}
+    const b=shopBtn(ic,d.name,d.cells().length+' blocks · ⭐ '+(d.pay||6));b.addEventListener('click',()=>startBP(k));g.append(b);}
   $('planStop').style.display=bp?'':'none';openPanel('plansP');
 }
 $('planStop').addEventListener('click',()=>{bp=null;bpLeft=null;closePicker();});
@@ -1812,12 +2095,12 @@ function startVisit(id){
   chunks.clear();lastC=null;npcs.length=0;
   visiting=o.name;seed=o.data.seed|0;edits=JSON.parse(JSON.stringify(o.data.edits||{}));
   if(o.data.p&&o.data.p.length===5){[P.x,P.y,P.z,P.yaw,P.pitch]=o.data.p;P.vx=P.vy=P.vz=0;}else spawn();
-  $('visitTxt').textContent='Visiting '+o.name;$('visitBar').classList.remove('off');showQuest();
+  story=null;showStory();$('visitTxt').textContent='Visiting '+o.name;$('visitBar').classList.remove('off');showQuest();
   $('visitP').classList.add('off');startGame();
 }
 function goHome(){
-  if(!visiting)return;const t=playT,s=stars,was=playing;
-  applyData(prof.data);playT=t;stars=s;updStars();save();toast('Welcome home!');if(was)$('play').textContent='Resume';
+  if(!visiting)return;const t=playT,s=stars,was=playing,m=morph,c=mc;
+  applyData(prof.data);playT=t;stars=s;morph=m;mc=c;PL.T=myLook();showMorph();updStars();save();toast('Welcome home!');if(was)$('play').textContent='Resume';
 }
 $('homeBtn').addEventListener('pointerdown',e=>{e.preventDefault();goHome();});
 $('visitOpen').addEventListener('click',()=>{
@@ -1843,6 +2126,8 @@ function renderReport(){
       const tr=t.insertRow(),pct=Math.round(e.r/e.a*100),weak=e.a>=3&&pct<60;
       const c0=tr.insertCell();c0.textContent=META[k][1];c0.style.cssText='white-space:normal;text-align:left;max-width:300px';
       const c=tr.insertCell();c.textContent=e.r+' of '+e.a+' ('+pct+'%) · level '+(e.l+1)+' of 4'+(weak?' · needs practice':'');if(weak)c.className='weak';}
+    if(ORDER.some(k=>k>=30&&sk[k]&&sk[k].a)){const tip=document.createElement('details');tip.append(node('summary','Social: home practice from the school sheet'));
+      for(const k in HOMEP)tip.append(node('div',META[k][1].split(':')[0]+': '+HOMEP[k],'font-size:14px;margin:4px 0;text-align:left'));box.append(tip);}
     if(t.rows.length)box.append(t);else{const d=document.createElement('div');d.textContent='No questions answered yet.';d.style.cssText='font-size:13px;opacity:.8;margin-bottom:10px';box.append(d);}
   }
 }
@@ -1850,7 +2135,7 @@ $('reportOpen').addEventListener('click',()=>{renderReport();$('reportP').classL
 $('rclose').addEventListener('click',()=>$('reportP').classList.add('off'));
 
 hold('tPlans',()=>openPlans());hold('tRide',()=>dismount());
-quest=validQuest(saved&&saved.quest);bp=validBP(saved&&saved.bp);if(bp)bpCells();showQuest();
+quest=validQuest(saved&&saved.quest);bp=validBP(saved&&saved.bp);if(bp)bpCells();showQuest();showMorph();
 
 /* ---------- sky: sun, moon, stars, clouds ---------- */
 const STARS=[];for(let i=0;i<90;i++){const a=Math.random()*6.2832,e=.12+Math.random()*1.4,r=330;STARS.push([Math.cos(a)*Math.cos(e)*r,Math.sin(e)*r,Math.sin(a)*Math.cos(e)*r]);}
@@ -1911,7 +2196,7 @@ async function cReq(method,p,body){
     if(!r.ok)throw new Error(r.status===401||r.status===403?'denied':'http');return await r.json();}
   finally{clearTimeout(tm);}
 }
-const packProf=p=>JSON.stringify({id:p.id,name:p.name,av:p.av,t:p.t,right:p.right,asked:p.asked,sk:p.sk,tests:p.tests,data:p.data});
+const packProf=p=>JSON.stringify({id:p.id,name:p.name,av:p.av,t:p.t,right:p.right,asked:p.asked,sk:p.sk,bags:p.bags,brk:p.brk,tests:p.tests,data:p.data});
 // One pass: take what is newer online, send what is newer here. The world of a child who is playing is never swapped under them.
 async function cloudSync(){
   if(!cOn())return;if(cBusy){cAgain=true;return;}
@@ -2205,7 +2490,7 @@ function applyData(d){
   seed=(d&&d.seed)|0||((Math.random()*2147483647)|0);edits=(d&&d.edits)||{};
   easy=!(d&&d.easy===false);$('easy').checked=easy;playT=+(d&&d.qt)||0;
   if(d&&d.p&&d.p.length===5){[P.x,P.y,P.z,P.yaw,P.pitch]=d.p;P.vx=P.vy=P.vz=0;}else spawn();
-  inv=validInv(d&&d.inv);loadWallet(d);updStars();limit=!(d&&d.limit===false);$('limit').checked=limit;friends=validFriends(d&&d.friends);home=validHome(d&&d.home);cust=validCust(d&&d.cust);buildCust();setChar(d&&d.char);setSpd(d&&d.spd);curShape=0;
+  inv=validInv(d&&d.inv);loadWallet(d);updStars();limit=!(d&&d.limit===false);$('limit').checked=limit;friends=validFriends(d&&d.friends);home=validHome(d&&d.home);cust=validCust(d&&d.cust);buildCust();morph=validMorph(d&&d.morph);mc=validMc(d&&d.mc);setChar(d&&d.char);showMorph();story=null;storyT=70;showStory();setSpd(d&&d.spd);curShape=0;
   HOT=validHot(d&&d.hot);renderBar();buddy=validBuddy(d&&d.buddy);npcs.length=0;renderBuddies();setView(d&&d.view===0?0:1);
   setSel((d&&d.sel)|0);setFly(!!(d&&d.fly));playLabel();
 }
@@ -2275,12 +2560,12 @@ function cleanData(d){
     const o={};for(const i in d.edits[k]){const v=d.edits[k][i]|0,m=v&255,cd=v>>8;if(/^\d{1,5}$/.test(i)&&+i<16*16*H&&v>=0&&m<B.length&&cd<=SHB.length&&(cd===0||m>0))o[i]=v;}
     edits[k]=o;}
   const p=Array.isArray(d.p)&&d.p.length===5&&d.p.every(v=>typeof v==='number'&&isFinite(v))?d.p:undefined;
-  return{seed:d.seed|0,edits,hot:validHot(d.hot),buddy:validBuddy(d.buddy),view:d.view===0?0:1,inv:validInv(d.inv),stars:Math.max(0,Math.min(99999,d.stars|0)),owned:Array.isArray(d.owned)?d.owned.filter(k=>typeof k==='string').slice(0,20):[],kit2:d.kit2?1:0,dt:Math.max(0,Math.min(DAYLEN,+d.dt||0)),quest:validQuest(d.quest),bp:validBP(d.bp),limit:d.limit!==false,friends:validFriends(d.friends),char:validChar(d.char),cust:validCust(d.cust),home:validHome(d.home),spd:[0,1,2].includes(d.spd)?d.spd:1,sel:d.sel|0,fly:!!d.fly,easy:d.easy!==false,qt:Math.max(0,Math.min(QUIZ_EVERY,+d.qt||0)),p};
+  return{seed:d.seed|0,edits,hot:validHot(d.hot),buddy:validBuddy(d.buddy),view:d.view===0?0:1,inv:validInv(d.inv),stars:Math.max(0,Math.min(99999,d.stars|0)),owned:Array.isArray(d.owned)?d.owned.filter(k=>typeof k==='string').slice(0,20):[],kit2:d.kit2?1:0,morph:validMorph(d.morph),mc:validMc(d.mc),dt:Math.max(0,Math.min(DAYLEN,+d.dt||0)),quest:validQuest(d.quest),bp:validBP(d.bp),limit:d.limit!==false,friends:validFriends(d.friends),char:validChar(d.char),cust:validCust(d.cust),home:validHome(d.home),spd:[0,1,2].includes(d.spd)?d.spd:1,sel:d.sel|0,fly:!!d.fly,easy:d.easy!==false,qt:Math.max(0,Math.min(QUIZ_EVERY,+d.qt||0)),p};
 }
 function cleanProf(p){
   if(!p||typeof p.name!=='string'||!p.name.trim())return null;
   return{id:String(p.id||newId()).replace(/[^a-z0-9]/gi,'').slice(0,24)||newId(),name:p.name.trim().slice(0,12),av:AVS.includes(p.av)?p.av:15,
-    t:+p.t||0,right:Math.max(0,p.right|0),asked:Math.max(0,p.asked|0),sk:cleanSk(p.sk),tests:cleanTests(p.tests),data:cleanData(p.data)};
+    t:+p.t||0,right:Math.max(0,p.right|0),asked:Math.max(0,p.asked|0),sk:cleanSk(p.sk),bags:cleanBags(p.bags),brk:Math.max(0,p.brk|0),tests:cleanTests(p.tests),data:cleanData(p.data)};
 }
 function importText(text){
   let d=null;try{d=JSON.parse(text);}catch(e){}
@@ -2477,10 +2762,10 @@ function render(){
 let last=performance.now(),fpsN=0,fpsT=0,fps=0;
 function frame(t){
   const raw=Math.max(0,(t-last)/1000),dt=Math.min(.05,raw);last=t;
-  if(playing){update(dt);updateNPCs(dt);tickWorld(dt);playT+=Math.min(1,raw);if(playT>=QUIZ_EVERY)openQuiz(true);}
+  if(playing){update(dt);updateNPCs(dt);tickWorld(dt);playT+=Math.min(1,raw);tickMorph(Math.min(1,raw));if(playT>=QUIZ_EVERY)openQuiz(true);}
   rainSound(playing);streamChunks();if(USE3)render3();else render();
   fpsN++;fpsT+=dt;
-  if(fpsT>=.5){fps=Math.round(fpsN/fpsT);fpsN=0;fpsT=0;watch3(fps);
+  if(fpsT>=.5){fps=Math.round(fpsN/fpsT);fpsN=0;fpsT=0;watch3(fps);showMorph();
     info.textContent=prof.name+' · '+Math.floor(P.x)+', '+Math.floor(P.y)+', '+Math.floor(P.z)+' · '+fps+' fps'+(fly?' · flying':'')+(isNight()?' · 🌙':' · ☀️')+(wxI>.5?(P.y>=44?' 🌨️':' 🌧️'):'')+
       ' · '+itemName(HOT[sel])+' · ⏱ '+(r=>Math.floor(r/60)+':'+String(r%60).padStart(2,'0'))(Math.max(0,Math.ceil(QUIZ_EVERY-playT)))+((playing&&!locked&&!isTouch)?' · Drag to look, Q dig, E build':'');}
   requestAnimationFrame(frame);
